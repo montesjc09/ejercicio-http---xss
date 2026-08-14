@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TechStore - Gestión de Productos</title>
+
+    <link
+        rel="stylesheet"
+        href="./estilos.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="header-contenido">
+
+            <a
+                href="./index.html"
+                class="logo"
+            >
+                <span class="logo-icono">🛒</span>
+
+                <span>
+                    TechStore
+                </span>
+            </a>
+
+
+            <nav class="nav">
+
+                <a
+                    href="./index.html"
+                    class="nav-activo"
+                >
+                    Inicio
+                </a>
+
+                <a href="./crear.html">
+                    Crear producto
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <main class="contenedor">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-contenido">
+
+                <div class="hero-texto">
+
+                    <span class="etiqueta">
+                        API REST • CRUD
+                    </span>
+
+                    <h1>
+                        Gestión de productos
+                    </h1>
+
+                    <p>
+                        Aplicación web desarrollada para demostrar
+                        la comunicación entre cliente y servidor
+                        utilizando los métodos HTTP GET, POST,
+                        PUT, PATCH y DELETE.
+                    </p>
+
+
+                    <div class="hero-botones">
+
+                        <button
+                            id="btnCargar"
+                            class="btn btn-principal"
+                        >
+                            🔄 Cargar productos
+                        </button>
+
+                        <a
+                            href="./crear.html"
+                            class="btn btn-secundario"
+                        >
+                            ＋ Nuevo producto
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-imagen">
+
+                    <div class="circulo">
+
+                        🛍️
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MÉTODOS HTTP -->
+
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+
+                <div>
+
+                    <span class="etiqueta">
+                        PROTOCOLO HTTP
+                    </span>
+
+                    <h2>
+                        Métodos implementados
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="metodos-grid">
+
+
+                <article class="metodo metodo-get">
+
+                    <div class="metodo-icono">
+                        📥
+                    </div>
+
+                    <div>
+
+                        <span class="metodo-codigo">
+                            GET
+                        </span>
+
+                        <h3>
+                            Consultar
+                        </h3>
+
+                        <p>
+                            Obtiene los productos disponibles
+                            desde el servidor.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metodo metodo-post">
+
+                    <div class="metodo-icono">
+                        ➕
+                    </div>
+
+                    <div>
+
+                        <span class="metodo-codigo">
+                            POST
+                        </span>
+
+                        <h3>
+                            Crear
+                        </h3>
+
+                        <p>
+                            Envía información al servidor
+                            para crear un producto.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metodo metodo-put">
+
+                    <div class="metodo-icono">
+                        🔄
+                    </div>
+
+                    <div>
+
+                        <span class="metodo-codigo">
+                            PUT
+                        </span>
+
+                        <h3>
+                            Actualizar
+                        </h3>
+
+                        <p>
+                            Reemplaza completamente la información
+                            de un producto.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metodo metodo-patch">
+
+                    <div class="metodo-icono">
+                        ✏️
+                    </div>
+
+                    <div>
+
+                        <span class="metodo-codigo">
+                            PATCH
+                        </span>
+
+                        <h3>
+                            Modificar
+                        </h3>
+
+                        <p>
+                            Actualiza solamente una parte
+                            del producto.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metodo metodo-delete">
+
+                    <div class="metodo-icono">
+                        🗑️
+                    </div>
+
+                    <div>
+
+                        <span class="metodo-codigo">
+                            DELETE
+                        </span>
+
+                        <h3>
+                            Eliminar
+                        </h3>
+
+                        <p>
+                            Solicita al servidor eliminar
+                            un producto.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTOS -->
+
+        <section class="seccion">
+
+
+            <div class="productos-header">
+
+                <div>
+
+                    <span class="etiqueta">
+                        CATÁLOGO
+                    </span>
+
+                    <h2>
+                        Nuestros productos
+                    </h2>
+
+                    <p>
+                        Productos obtenidos mediante una petición GET.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="contador"
+                    class="contador"
+                >
+                    0 productos
+                </div>
+
+            </div>
+
+
+            <div
+                id="mensaje"
+                class="mensaje"
+            ></div>
+
+
+            <div
+                id="listaProductos"
+                class="productos-grid"
+            >
+
+                <div class="estado-inicial">
+
+                    <div class="estado-icono">
+                        📦
+                    </div>
+
+                    <h3>
+                        Catálogo listo
+                    </h3>
+
+                    <p>
+                        Presiona "Cargar productos" para
+                        consultar los productos del servidor.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEGURIDAD -->
+
+        <section class="seguridad">
+
+            <div class="seguridad-contenido">
+
+                <span class="etiqueta etiqueta-seguridad">
+                    SEGURIDAD
+                </span>
+
+                <h2>
+                    Protección contra XSS
+                </h2>
+
+                <p>
+                    Los datos provenientes del servidor y los
+                    ingresados por el usuario se renderizan de
+                    manera segura utilizando
+                    <strong>textContent</strong> y
+                    <strong>createElement</strong>.
+                    
+                </p>
+
+            </div>
+
+
+            <div class="seguridad-icono">
+                🔒
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-contenido">
+
+            <div>
+
+                <strong>
+                    TechStore
+                </strong>
+
+                <p>
+                    
+                </p>
+
+            </div>
+
+
+            <div class="footer-metodos">
+
+                <span>GET</span>
+                <span>POST</span>
+                <span>PUT</span>
+                <span>PATCH</span>
+                <span>DELETE</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script
+        type="module"
+        src="./index.js"
+    ></script>
+
+</body>
+
+</html>

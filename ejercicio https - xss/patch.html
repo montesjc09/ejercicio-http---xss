@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Modificar producto - PATCH</title>
+
+    <link
+        rel="stylesheet"
+        href="./estilos.css"
+    >
+
+</head>
+
+<body>
+
+
+    <header class="header">
+
+        <div class="header-contenido">
+
+            <a
+                href="./index.html"
+                class="logo"
+            >
+                🛒 TechStore
+            </a>
+
+
+            <nav class="nav">
+
+                <a href="./index.html">
+                    Inicio
+                </a>
+
+                <a href="./crear.html">
+                    Crear producto
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="contenedor">
+
+
+        <section class="formulario-seccion">
+
+
+            <div class="metodo-grande metodo-patch-grande">
+
+                <span>
+                    PATCH
+                </span>
+
+            </div>
+
+
+            <div class="formulario-cabecera">
+
+                <span class="etiqueta">
+                    ACTUALIZACIÓN PARCIAL
+                </span>
+
+                <h1>
+                    Modificar producto
+                </h1>
+
+                <p>
+                    PATCH permite modificar solamente
+                    los campos que necesitan ser actualizados.
+                </p>
+
+            </div>
+
+
+            <form
+                id="formPatch"
+                class="formulario"
+            >
+
+
+                <div class="campo">
+
+                    <label for="id">
+                        ID del producto
+                    </label>
+
+                    <input
+                        type="number"
+                        id="id"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="titulo">
+                        Nuevo nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="titulo"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="precio">
+                        Nuevo precio
+                    </label>
+
+                    <input
+                        type="number"
+                        id="precio"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="acciones-formulario">
+
+                    <a
+                        href="./index.html"
+                        class="btn btn-cancelar"
+                    >
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-patch"
+                    >
+                        ✏️ Modificar con PATCH
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+            <div
+                id="mensaje"
+                class="mensaje"
+            ></div>
+
+
+            <div
+                id="resultado"
+                class="resultado"
+            ></div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            TechStore
+        </p>
+
+    </footer>
+
+
+    <script
+        type="module"
+        src="./patch.js"
+    ></script>
+
+</body>
+
+</html>
